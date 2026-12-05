@@ -87,7 +87,7 @@ neovim:
 	@ln -sf /opt/nvim/share/applications/org.neovim.nvim.desktop /usr/share/applications/nvim.desktop
 
 # renovate: datasource=node-version depName=node
-node_version := "26.13.1"
+node_version := "26.14.0"
 
 .PHONY: node
 node:
@@ -109,7 +109,7 @@ tree-sitter:
 
 #################### USER APPS #################################################
 # renovate: datasource=github-releases depName=bufbuild/buf
-buf_version := "1.75.0"
+buf_version := "1.76.0"
 
 .PHONY: buf
 buf:
@@ -158,7 +158,7 @@ tuicr:
 	@tar -C ~/.local/bin -xzf tuicr.tar.gz && rm -f tuicr.tar.gz
 
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv_version := "0.13.10"
+uv_version := "0.13.13"
 
 .PHONY: uv
 uv:
