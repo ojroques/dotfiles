@@ -66,7 +66,7 @@ gui-pkg: apt-update
 		xdg-terminal-exec
 
 # renovate: datasource=golang-version depName=go
-go_version := "1.27.4"
+go_version := "1.27.5"
 
 .PHONY: go
 go:
@@ -87,7 +87,7 @@ neovim:
 	@ln -sf /opt/nvim/share/applications/org.neovim.nvim.desktop /usr/share/applications/nvim.desktop
 
 # renovate: datasource=node-version depName=node
-node_version := "26.14.0"
+node_version := "26.15.0"
 
 .PHONY: node
 node:
@@ -158,7 +158,7 @@ tuicr:
 	@tar -C ~/.local/bin -xzf tuicr.tar.gz && rm -f tuicr.tar.gz
 
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv_version := "0.13.13"
+uv_version := "0.13.14"
 
 .PHONY: uv
 uv:
