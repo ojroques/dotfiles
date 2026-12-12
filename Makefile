@@ -158,7 +158,7 @@ tuicr:
 	@tar -C ~/.local/bin -xzf tuicr.tar.gz && rm -f tuicr.tar.gz
 
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv_version := "0.13.14"
+uv_version := "0.13.15"
 
 .PHONY: uv
 uv:
