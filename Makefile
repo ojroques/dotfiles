@@ -47,6 +47,7 @@ cli-pkg: apt-update
 		tmux \
 		trash-cli \
 		tree \
+		unattended-upgrades \
 		unrar \
 		unzip \
 		vim \
