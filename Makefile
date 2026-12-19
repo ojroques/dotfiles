@@ -88,7 +88,7 @@ neovim:
 	@ln -sf /opt/nvim/share/applications/org.neovim.nvim.desktop /usr/share/applications/nvim.desktop
 
 # renovate: datasource=node-version depName=node
-node_version := "26.15.0"
+node_version := "26.15.1"
 
 .PHONY: node
 node:
@@ -99,7 +99,7 @@ node:
 	@ln -sf /opt/node/bin/* /usr/local/bin/
 
 # renovate: datasource=github-releases depName=tree-sitter/tree-sitter
-tree_sitter_version := "0.27.2"
+tree_sitter_version := "0.27.3"
 
 .PHONY: tree-sitter
 tree-sitter:
@@ -149,7 +149,7 @@ jetbrains-mono:
 	@fc-cache -f
 
 # renovate: datasource=github-releases depName=agavra/tuicr
-tuicr_version := "0.30.0"
+tuicr_version := "0.31.0"
 
 .PHONY: tuicr
 tuicr:
@@ -159,7 +159,7 @@ tuicr:
 	@tar -C ~/.local/bin -xzf tuicr.tar.gz && rm -f tuicr.tar.gz
 
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv_version := "0.13.15"
+uv_version := "0.14.0"
 
 .PHONY: uv
 uv:
