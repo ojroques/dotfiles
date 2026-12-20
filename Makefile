@@ -6,7 +6,7 @@ system-cli-apps: cli-pkg go neovim node tree-sitter
 system-gui-apps: gui-pkg
 
 .PHONY: user-cli-apps
-user-cli-apps: buf difftastic fzf tuicr uv
+user-cli-apps: buf difftastic fzf uv
 
 .PHONY: user-gui-apps
 user-gui-apps: jetbrains-mono
@@ -147,16 +147,6 @@ jetbrains-mono:
 	@rm -rf ~/.local/share/fonts/JetBrainsMono && mkdir -p ~/.local/share/fonts/JetBrainsMono
 	@tar -C ~/.local/share/fonts/JetBrainsMono -xJf jetbrains-mono.tar.xz && rm -f jetbrains-mono.tar.xz
 	@fc-cache -f
-
-# renovate: datasource=github-releases depName=agavra/tuicr
-tuicr_version := "0.31.0"
-
-.PHONY: tuicr
-tuicr:
-	@echo "Installing tuicr v$(tuicr_version)..."
-	@curl -fsSL -o tuicr.tar.gz https://github.com/agavra/tuicr/releases/download/v$(tuicr_version)/tuicr-$(tuicr_version)-x86_64-unknown-linux-gnu.tar.gz
-	@mkdir -p ~/.local/bin
-	@tar -C ~/.local/bin -xzf tuicr.tar.gz && rm -f tuicr.tar.gz
 
 # renovate: datasource=github-releases depName=astral-sh/uv
 uv_version := "0.14.0"

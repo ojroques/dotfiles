@@ -8,7 +8,6 @@ This repository contains my config files for:
 - **ripgrep**
 - **systemd**
 - **tmux**
-- **tuicr**
 - **vim**
 - **xfce**
 - **zsh**
