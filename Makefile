@@ -51,7 +51,6 @@ cli-pkg: apt-update
 		unrar \
 		unzip \
 		vim \
-		xsel \
 		zsh \
 		zsh-syntax-highlighting
 

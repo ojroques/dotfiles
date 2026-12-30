@@ -3,8 +3,8 @@
 # Open the git origin remote in the default browser
 function gbr {
   local remote=$(git remote get-url origin 2>/dev/null)
-
   local host repo
+
   if [[ $remote =~ "^git@([^:]+):(.+)$" ]]; then
     host=${match[1]}
     repo=${match[2]%.git}
@@ -19,7 +19,5 @@ function gbr {
     return 1
   fi
 
-  local url="https://$host/$repo"
-
-  xdg-open "$url"
+  xdg-open "https://$host/$repo"
 }

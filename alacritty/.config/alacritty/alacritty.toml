@@ -16,6 +16,10 @@ style  = 'Bold Italic'
 [window]
 startup_mode = 'Maximized'
 
+# Terminal
+[env]
+TERM = 'xterm-256color'
+
 # Colors (One Dark)
 [colors.primary]
 background = '#282c34'

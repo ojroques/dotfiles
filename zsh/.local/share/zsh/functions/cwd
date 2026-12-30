@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+
+# Print and copy the current working directory to the clipboard
+function cwd {
+  printf '%s\n' "$PWD"
+  printf '\033]52;c;%s\007' "$(printf %s "$PWD" | base64 -w0)"
+}
