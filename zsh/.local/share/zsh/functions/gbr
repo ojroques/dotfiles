@@ -21,19 +21,5 @@ function gbr {
 
   local url="https://$host/$repo"
 
-  if [[ -n $1 ]]; then
-    local rev=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
-    [[ $rev == "HEAD" ]] && rev=$(git rev-parse HEAD 2>/dev/null)
-
-    if [[ $host == *"github"* ]]; then
-      [[ -f $1 ]] && url+="/blob/$rev/$1" || url+="/tree/$rev/$1"
-    elif [[ $host == *"gitlab"* ]]; then
-      [[ -f $1 ]] && url+="/-/blob/$rev/$1" || url+="/-/tree/$rev/$1"
-    else
-      print "Unsupported host: $host" >&2
-      return 1
-    fi
-  fi
-
   xdg-open "$url"
 }

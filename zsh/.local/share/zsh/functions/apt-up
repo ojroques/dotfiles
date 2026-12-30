@@ -1,7 +1,0 @@
-#!/usr/bin/env zsh
-
-# Update and upgrade packages
-function apt-up {
-  sudo apt update
-  sudo apt -y upgrade
-}

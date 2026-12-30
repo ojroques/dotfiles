@@ -9,7 +9,7 @@ function upr {
   done
 
   if [[ ! -e "$dir/.git" ]]; then
-    print "No git repository found" >&2
+    print "No project root found" >&2
     return 1
   fi
 

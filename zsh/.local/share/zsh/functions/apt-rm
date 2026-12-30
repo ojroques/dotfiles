@@ -1,6 +1,0 @@
-#!/usr/bin/env zsh
-
-# Remove unneeded packages
-function apt-rm {
-  sudo apt -y autoremove
-}

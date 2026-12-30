@@ -1,0 +1,8 @@
+#!/usr/bin/env zsh
+
+# Update, upgrade, and clean up packages
+function apt-upgrade {
+  sudo apt update
+  sudo apt -y upgrade
+  sudo apt -y autoremove
+}
