@@ -53,6 +53,9 @@ autoload -Uz promptinit
 promptinit
 prompt personal
 
+# COLORS
+[[ -x /usr/bin/dircolors ]] && eval "$(dircolors -b)" || true
+
 # COMPLETION
 autoload -Uz compinit
 [[ -n $ZDOTDIR/.zcompdump(#qN.mh+24) ]] && compinit && touch $ZDOTDIR/.zcompdump || compinit -C
@@ -103,7 +106,6 @@ export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh" # https://bugs.launchpad.net/ubuntu/+source/openssh/+bug/2125549
 
 # EXTERNAL SOURCES
-[[ -x /usr/bin/dircolors ]] && eval "$(dircolors -b)" || true
 [[ -x /usr/bin/direnv ]] && eval "$(direnv hook zsh)" || true
 [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh || true
 [[ -r "$XDG_CONFIG_HOME/fzf/fzf.zsh" ]] && source "$XDG_CONFIG_HOME/fzf/fzf.zsh" || true
