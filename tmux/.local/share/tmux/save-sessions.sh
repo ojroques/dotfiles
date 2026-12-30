@@ -2,7 +2,7 @@
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/tmux"
 SESSION_FILE="$STATE_DIR/sessions.csv"
-DELIMITER=":"
+DELIMITER="|"
 
 mkdir -p "$STATE_DIR"
 

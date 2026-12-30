@@ -8,6 +8,9 @@ function gbr {
   if [[ $remote =~ "^git@([^:]+):(.+)$" ]]; then
     host=${match[1]}
     repo=${match[2]%.git}
+  elif [[ $remote =~ "^ssh://[^@]+@([^/]+)/(.+)$" ]]; then
+    host=${match[1]}
+    repo=${match[2]%.git}
   elif [[ $remote =~ "^https://([^/]+)/(.+)$" ]]; then
     host=${match[1]}
     repo=${match[2]%.git}

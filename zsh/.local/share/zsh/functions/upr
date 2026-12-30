@@ -8,5 +8,10 @@ function upr {
     dir=${dir:h}
   done
 
+  if [[ ! -e "$dir/.git" ]]; then
+    print "No git repository found" >&2
+    return 1
+  fi
+
   cd "$dir" || return
 }

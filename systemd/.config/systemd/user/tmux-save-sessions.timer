@@ -1,9 +1,9 @@
 [Unit]
-Description=Run tmux session saver every 10 seconds
+Description=Run tmux session saver every minute
 
 [Timer]
 OnActiveSec=10s
-OnUnitActiveSec=10s
+OnUnitActiveSec=1m
 AccuracySec=1s
 
 [Install]

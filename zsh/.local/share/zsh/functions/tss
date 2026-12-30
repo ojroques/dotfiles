@@ -5,8 +5,8 @@ function tss {
   local current_session=$([[ -n $TMUX ]] && tmux display-message -p "#S" || print -n "")
   local list_sessions="tmux list-sessions -F '#{==:#S,$current_session} #{?session_last_attached,#{session_last_attached},0} #S' 2>/dev/null | sort -k1,1n -k2,2nr -k3 | cut -d' ' -f3-"
   local new_session="tmux new-session -d -s {q} 2>/dev/null"
-  local kill_session="tmux kill-session -t {} 2>/dev/null"
-  local list_windows="tmux list-windows -t {} -F '#I: #W#F' 2>/dev/null"
+  local kill_session="tmux kill-session -t ={} 2>/dev/null"
+  local list_windows="tmux list-windows -t ={} -F '#I: #W#F' 2>/dev/null"
 
   local fzf_opts=(
     --bind "alt-enter:execute-silent($new_session)+reload-sync($list_sessions)"
@@ -34,10 +34,14 @@ function tss {
     return 1
   fi
 
-  if ! tmux has-session -t "$session" 2>/dev/null; then
+  if ! tmux has-session -t "=$session" 2>/dev/null; then
     print "Unknown tmux session $session" >&2
     return 1
   fi
 
-  [[ -n $TMUX ]] && tmux switch-client -t "$session" || tmux attach-session -t "$session"
+  if [[ -n $TMUX ]]; then
+    tmux switch-client -t "=$session"
+  else
+    tmux attach-session -t "=$session"
+  fi
 }

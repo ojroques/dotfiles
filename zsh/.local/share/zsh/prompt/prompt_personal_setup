@@ -15,4 +15,4 @@ function prompt_personal_setup {
   PS2='%F{magenta}%_ %#%f '
 }
 
-prompt_personal_setup "@"
+prompt_personal_setup
