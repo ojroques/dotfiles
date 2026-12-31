@@ -77,8 +77,8 @@ add-zsh-hook chpwd chpwd_recent_dirs
 
 # EDITOR
 export EDITOR="vim"
-export VISUAL="nvim"
 export SUDO_EDITOR="vim"
+[[ -n ${commands[nvim]} ]] && export VISUAL="nvim" || export VISUAL="vim"
 
 # ALIASES
 alias df='df -TH'
@@ -100,13 +100,13 @@ alias wk="cd $HOME/Work"
 
 # APP PARAMETERS
 export BAT_THEME="OneHalfDark"
-export MANPAGER='nvim +Man!'
 export NPM_CONFIG_PREFIX="$HOME/.npm-global"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh" # https://bugs.launchpad.net/ubuntu/+source/openssh/+bug/2125549
+[[ -n ${commands[nvim]} ]] && export MANPAGER="nvim +Man!" || export MANPAGER="vim +MANPAGER --not-a-term -"
+[[ -S "$XDG_RUNTIME_DIR/gcr/ssh" ]] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh" || true # https://bugs.launchpad.net/ubuntu/+source/openssh/+bug/2125549
 
 # EXTERNAL SOURCES
-[[ -x /usr/bin/direnv ]] && eval "$(direnv hook zsh)" || true
+[[ -n ${commands[direnv]} ]] && eval "$(direnv hook zsh)" || true
 [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh || true
 [[ -r "$XDG_CONFIG_HOME/fzf/fzf.zsh" ]] && source "$XDG_CONFIG_HOME/fzf/fzf.zsh" || true
 [[ -r "$HOME/.fzf-git/fzf-git.sh" ]] && source "$HOME/.fzf-git/fzf-git.sh" || true
